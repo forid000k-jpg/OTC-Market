@@ -1,0 +1,189 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROBOT - Beat OTC Market</title>
+  <style>
+    /* Basic Styling */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0c223f;
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 20px 0;
+      font-size: 36px;
+      font-weight: bold;
+    }
+    header small {
+      font-size: 16px;
+      font-weight: normal;
+      color: #ccc;
+    }
+    img {
+      width: 80%;
+      margin: 20px auto;
+      border-radius: 8px;
+    }
+    select, button {
+      width: 80%;
+      margin: 10px auto;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+    select {
+      background-color: #1b3a58;
+      color: white;
+    }
+    button {
+      background-color: #4caf50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #direction-btn {
+      width: 80%;
+      margin: 20px auto;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      display: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #direction-btn.up {
+      background-color: green;
+    }
+    #direction-btn.down {
+      background-color: red;
+    }
+    #countdown {
+      display: none;
+      font-size: 20px;
+      color: yellow;
+      margin-top: 10px;
+    }
+    footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    footer a {
+      color: red;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    ROBOT<br>
+    <small>(BEAT OTC MARKET)</small>
+  </header>
+
+  <img src="https://i.ibb.co.com/gwhkgyg/gradient-stock-market-concept-52683-76908.jpg?text=Trading+Graph" alt="Trading Graph">
+
+  <!-- Broker Selection -->
+  <div>
+    <select id="brokers">
+      <option value="quotex">Quotex</option>
+    </select>
+  </div>
+
+  <!-- Currency Selection -->
+  <div>
+    <select id="currencies">
+      <option value="USD/BRL">USD/BRL (OTC)</option>
+      <option value="EUR/USD">EUR/USD (OTC)</option>
+      <option value="GBP/JPY">GBP/JPY (OTC)</option>
+        <option value="USD_INR">USD_INR (OTC)</option>
+      <!-- Add more options as needed -->
+    </select>
+  </div>
+
+  <!-- Timeframe Selection -->
+  <div>
+    <select id="timeframe">
+      <option value="1m">1m</option>
+    </select>
+  </div>
+
+  <!-- Get Signal Button -->
+  <button id="get-signal-btn">GET SIGNAL</button>
+
+  <!-- Signal Display -->
+  <button id="direction-btn"></button>
+  <div id="countdown"></div>
+
+  <footer>
+    Made with ❤️ by  forid0k <a href="https://t.me/forid0k" target="_blank">telegram channel</a>
+  </footer>
+
+  <script>
+    let directionBtn = document.getElementById('direction-btn');
+    let countdownElement = document.getElementById('countdown');
+    let getSignalBtn = document.getElementById('get-signal-btn');
+    let isSignalActive = false;
+
+    // Function to show UP or DOWN direction
+    function showDirection() {
+      let directions = ["UP", "DOWN"];
+      let randomDirection = directions[Math.floor(Math.random() * directions.length)];
+
+      directionBtn.style.display = "block";
+      if (randomDirection === "UP") {
+        directionBtn.className = 'up';
+        directionBtn.textContent = "UP";
+      } else {
+        directionBtn.className = 'down';
+        directionBtn.textContent = "DOWN";
+      }
+    }
+
+    // Function to start countdown
+    function startCountdown(duration) {
+      let timer = duration, seconds;
+      countdownElement.style.display = "block";
+
+      let countdownInterval = setInterval(function () {
+        seconds = parseInt(timer % 60, 10);
+        countdownElement.textContent = `Signal ends in: ${seconds} seconds`;
+
+        if (--timer < 0) {
+          clearInterval(countdownInterval);
+          countdownElement.style.display = "none";
+          directionBtn.style.display = "none";
+          getSignalBtn.style.backgroundColor = "black";
+          isSignalActive = true;
+        }
+      }, 1000);
+    }
+
+    // Handle 'Get Signal' button click
+    getSignalBtn.addEventListener('click', function () {
+      if (!isSignalActive) {
+        isSignalActive = true;
+        showDirection();
+        startCountdown(60);
+      } else {
+        alert("Please wait for the current signal to finish.");
+      }
+    });
+  </script>
+
+
+
+</body></html>
+
+
